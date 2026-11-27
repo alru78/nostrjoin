@@ -1,0 +1,17 @@
+name = "nostr-nip05"
+main = "src/worker.js"
+compatibility_date = "2026-11-01"
+workers_dev = false
+preview_urls = false
+
+routes = [{ pattern = "nostr.ruxit.tech", custom_domain = true }]
+
+[triggers]
+crons = ["* * * * *"]   # add newly approved members to the relay
+
+[vars]
+LNBITS_URL = "https://lnb.ruxit.tech"
+COMMUNITY_ID = "REPLACE_AFTER_CREATING_THE_COMMUNITY"
+RELAY_HTTP = "https://community.ruxit.tech"
+RELAY_WSS = "wss://community.ruxit.tech"
+# secret (wrangler secret put BOT_NSEC): the community bot's nsec, a member of the relay with invite rights

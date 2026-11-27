@@ -1,0 +1,5 @@
+node_modules/
+dev/dist/
+dist/
+worker/node_modules/
+worker/.wrangler/

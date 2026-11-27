@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nostr Join</title>
+    <link rel="stylesheet" href="/ext-assets/nostrjoin/_lnbits/bundle.min.css" />
+    <link rel="stylesheet" href="/ext-assets/nostrjoin/_lnbits/material-icons.css" />
+    <link rel="stylesheet" href="/ext-assets/nostrjoin/app.css" />
+  </head>
+  <body class="body--dark">
+    <main class="shell q-pa-md">
+      <header class="q-mb-md">
+        <span class="badge">NIP 05</span>
+        <h1 class="text-h5 text-weight-bold q-my-sm">Nostr Join</h1>
+        <p class="muted q-my-none">A public join page for your Nostr community. Members create their key in their own browser; this extension stores only names and public keys.</p>
+      </header>
+
+      <section class="panel q-pa-md q-mb-md">
+        <h2 id="form-title" class="text-h6 q-mt-none q-mb-md">New community</h2>
+        <div id="community-form" class="form">
+          <label><span class="muted">Name</span><input name="name" maxlength="120" /></label>
+          <label><span class="muted">Description (shown on the join page)</span><textarea name="description" maxlength="2000"></textarea></label>
+          <label><span class="muted">NIP-05 domain (members get name@domain)</span><input name="nip05Domain" maxlength="253" placeholder="nostr.example.com" /></label>
+          <label><span class="muted">Community relay</span><input name="relayUrl" maxlength="2048" placeholder="wss://" /></label>
+          <div class="amount-row">
+            <label><span class="muted">Minimum amount to join (sats, 0 = free)</span><input name="minSats" inputmode="numeric" value="0" /></label>
+            <label><span class="muted">Wallet for zaps</span><select name="walletId"></select></label>
+          </div>
+          <label><span class="muted">Reserved names (comma separated, in addition to admin, root, bot, support…)</span><input name="reservedNames" maxlength="2000" /></label>
+          <label class="checkbox"><input type="checkbox" name="manualApproval" /><span>Approve new members by hand</span></label>
+          <div class="choice">
+            <button id="save-button" class="q-btn bg-primary text-white" type="button">Save</button>
+            <button id="cancel-button" class="q-btn text-grey-2" type="button" hidden>Cancel</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel q-pa-md q-mb-md">
+        <h2 class="text-h6 q-mt-none q-mb-md">Communities</h2>
+        <div id="community-list"><p class="muted">No communities yet.</p></div>
+      </section>
+
+      <section id="members-panel" class="panel q-pa-md" hidden>
+        <h2 class="text-h6 q-mt-none q-mb-sm" id="members-title">Members</h2>
+        <p class="muted small" id="worker-hint"></p>
+        <div id="member-list"></div>
+      </section>
+    </main>
+    <script src="/ext-assets/nostrjoin/lnbits-extension-sdk.js"></script>
+    <script src="/ext-assets/nostrjoin/admin.js"></script>
+  </body>
+</html>

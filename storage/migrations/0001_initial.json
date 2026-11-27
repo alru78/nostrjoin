@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "description": "Create the community and member tables.",
+  "operations": [
+    {
+      "op": "create_table",
+      "table": "communities",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "wallet_id",
+          "type": "string"
+        },
+        {
+          "name": "wallet_name",
+          "type": "string"
+        },
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "description",
+          "type": "string"
+        },
+        {
+          "name": "nip05_domain",
+          "type": "string"
+        },
+        {
+          "name": "relay_url",
+          "type": "string"
+        },
+        {
+          "name": "min_sats",
+          "type": "integer"
+        },
+        {
+          "name": "manual_approval",
+          "type": "boolean"
+        },
+        {
+          "name": "reserved_names",
+          "type": "string"
+        },
+        {
+          "name": "created_at",
+          "type": "datetime"
+        },
+        {
+          "name": "updated_at",
+          "type": "datetime"
+        }
+      ]
+    },
+    {
+      "op": "create_table",
+      "table": "members",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "community_id",
+          "type": "string"
+        },
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "pubkey",
+          "type": "string"
+        },
+        {
+          "name": "status",
+          "type": "string"
+        },
+        {
+          "name": "amount_sat",
+          "type": "integer"
+        },
+        {
+          "name": "payment_hash",
+          "type": "string"
+        },
+        {
+          "name": "paid_at",
+          "type": "string"
+        },
+        {
+          "name": "approved_at",
+          "type": "string"
+        },
+        {
+          "name": "created_at",
+          "type": "datetime"
+        },
+        {
+          "name": "updated_at",
+          "type": "datetime"
+        }
+      ]
+    },
+    {
+      "op": "create_index",
+      "table": "members",
+      "fields": [
+        "community_id",
+        "name"
+      ]
+    },
+    {
+      "op": "create_index",
+      "table": "members",
+      "fields": [
+        "community_id",
+        "pubkey"
+      ]
+    },
+    {
+      "op": "create_index",
+      "table": "members",
+      "fields": [
+        "community_id",
+        "status"
+      ]
+    }
+  ]
+}

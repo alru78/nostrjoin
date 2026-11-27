@@ -1,0 +1,238 @@
+{
+  "id": "nostrjoin",
+  "name": "Nostr Join",
+  "short_description": "A public join page for a Nostr community: key, NIP-05 name and relay access.",
+  "version": "0.1.0",
+  "min_lnbits_version": "1.7.1",
+  "extension_type": "wasm",
+  "contributors": [
+    {
+      "name": "alru78",
+      "uri": "https://github.com/alru78",
+      "role": "Developer"
+    }
+  ],
+  "license": "MIT",
+  "description_md": "https://raw.githubusercontent.com/alru78/nostrjoin/main/description.md",
+  "images": [],
+  "wasm": {
+    "module": "wasm/module.wasm",
+    "exports": [
+      {
+        "name": "create-community",
+        "visibility": "authenticated"
+      },
+      {
+        "name": "update-community",
+        "visibility": "authenticated"
+      },
+      {
+        "name": "list-communities",
+        "visibility": "authenticated"
+      },
+      {
+        "name": "delete-community",
+        "visibility": "authenticated"
+      },
+      {
+        "name": "list-members",
+        "visibility": "authenticated"
+      },
+      {
+        "name": "set-member-status",
+        "visibility": "authenticated",
+        "sync": true
+      },
+      {
+        "name": "list-wallets",
+        "visibility": "authenticated"
+      },
+      {
+        "name": "get-public-community",
+        "visibility": "public"
+      },
+      {
+        "name": "join-community",
+        "visibility": "public",
+        "sync": true
+      },
+      {
+        "name": "check-join",
+        "visibility": "public"
+      },
+      {
+        "name": "list-active-members",
+        "visibility": "public"
+      },
+      {
+        "name": "record-payment",
+        "visibility": "event",
+        "sync": true
+      }
+    ]
+  },
+  "events": {
+    "onInvoicePaid": "record-payment"
+  },
+  "ui_routes": [
+    {
+      "path": "/nostrjoin",
+      "entrypoint": "ui/admin.html",
+      "auth": "user"
+    },
+    {
+      "path": "/nostrjoin/{community_id}",
+      "entrypoint": "ui/public.html",
+      "auth": "public",
+      "path_params": {
+        "community_id": "communityId"
+      }
+    }
+  ],
+  "api_routes": [
+    {
+      "method": "POST",
+      "path": "/communities",
+      "export": "create-community",
+      "auth": "user"
+    },
+    {
+      "method": "PUT",
+      "path": "/communities/{community_id}",
+      "export": "update-community",
+      "auth": "user",
+      "path_params": {
+        "community_id": "communityId"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/communities",
+      "export": "list-communities",
+      "auth": "user"
+    },
+    {
+      "method": "DELETE",
+      "path": "/communities/{community_id}",
+      "export": "delete-community",
+      "auth": "user",
+      "path_params": {
+        "community_id": "communityId"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/communities/{community_id}/members",
+      "export": "list-members",
+      "auth": "user",
+      "path_params": {
+        "community_id": "communityId"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/members/{member_id}",
+      "export": "set-member-status",
+      "auth": "user",
+      "path_params": {
+        "member_id": "memberId"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/wallets",
+      "export": "list-wallets",
+      "auth": "user"
+    },
+    {
+      "method": "GET",
+      "path": "/public/{community_id}",
+      "export": "get-public-community",
+      "auth": "public",
+      "path_params": {
+        "community_id": "communityId"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/public/{community_id}/join",
+      "export": "join-community",
+      "auth": "public",
+      "path_params": {
+        "community_id": "communityId"
+      },
+      "ownerContext": {
+        "table": "communities",
+        "idParam": "communityId"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/public/{community_id}/check",
+      "export": "check-join",
+      "auth": "public",
+      "path_params": {
+        "community_id": "communityId"
+      },
+      "ownerContext": {
+        "table": "communities",
+        "idParam": "communityId"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/public/{community_id}/members",
+      "export": "list-active-members",
+      "auth": "public",
+      "path_params": {
+        "community_id": "communityId"
+      },
+      "ownerContext": {
+        "table": "communities",
+        "idParam": "communityId"
+      }
+    }
+  ],
+  "permissions": [
+    {
+      "id": "ext.storage.read",
+      "description": "Read your communities and their members."
+    },
+    {
+      "id": "ext.storage.write",
+      "description": "Save communities, join requests and member status."
+    },
+    {
+      "id": "ext.storage.read_public",
+      "description": "Show a community's name, description, NIP-05 domain, relay and minimum amount on its public join page.",
+      "policies": [
+        {
+          "table_name": "communities",
+          "public_fields": [
+            "id",
+            "name",
+            "description",
+            "nip05_domain",
+            "relay_url",
+            "min_sats",
+            "manual_approval"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wallet.create_invoice_public",
+      "description": "Create zap invoices into the wallet the community owner selected (only when a visitor adds a zap or a minimum amount is set).",
+      "policies": [
+        {
+          "table": "communities",
+          "wallet_field": "wallet_id"
+        }
+      ]
+    },
+    {
+      "id": "wallet.list",
+      "description": "Show your wallets so you can choose where zaps go."
+    }
+  ]
+}

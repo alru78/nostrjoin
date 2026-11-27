@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Join</title>
+    <link rel="stylesheet" href="/ext-assets/nostrjoin/_lnbits/bundle.min.css" />
+    <link rel="stylesheet" href="/ext-assets/nostrjoin/_lnbits/material-icons.css" />
+    <link rel="stylesheet" href="/ext-assets/nostrjoin/app.css" />
+  </head>
+  <body class="body--dark">
+    <main class="shell shell--narrow q-pa-md">
+      <section class="panel q-pa-lg">
+        <p id="status" class="muted">Loading…</p>
+
+        <div id="intro" hidden>
+          <span class="badge">NIP 05</span>
+          <h1 id="community-name" class="text-h5 text-weight-bold q-mt-sm q-mb-sm"></h1>
+          <p id="community-description" class="description"></p>
+          <p class="muted small" id="community-facts"></p>
+        </div>
+
+        <div id="step-key" hidden>
+          <h2 class="text-h6 q-mb-sm">1. Your Nostr key</h2>
+          <div class="choice">
+            <button id="new-key-button" class="q-btn bg-primary text-white" type="button">Create a new key</button>
+            <button id="own-key-button" class="q-btn text-grey-2" type="button">I already use Nostr</button>
+          </div>
+
+          <div id="new-key" hidden>
+            <p class="warning">
+              This is your secret key (nsec). It is your login and cannot be recovered.
+              Save it now, for example in a password manager. It was created in this browser
+              and is never sent to the server.
+            </p>
+            <p class="key mono" id="nsec"></p>
+            <div class="choice">
+              <button id="copy-nsec-button" class="q-btn text-grey-2" type="button">Copy secret key</button>
+              <button id="show-qr-button" class="q-btn text-grey-2" type="button">Show as QR</button>
+            </div>
+            <div id="nsec-qr" class="qrcode" hidden></div>
+            <p class="muted small">Public key: <span class="mono" id="npub"></span></p>
+            <label class="checkbox">
+              <input id="saved-check" type="checkbox" />
+              <span>I have saved my secret key.</span>
+            </label>
+          </div>
+
+          <div id="own-key" class="form" hidden>
+            <label>
+              <span class="muted">Your public key (npub)</span>
+              <input id="npub-input" maxlength="128" placeholder="npub1…" autocomplete="off" />
+            </label>
+          </div>
+        </div>
+
+        <div id="step-name" class="form" hidden>
+          <h2 class="text-h6 q-mb-none">2. Your name</h2>
+          <label>
+            <span class="muted">Name (lowercase letters, digits, - _ .)</span>
+            <div class="name-row">
+              <input id="name-input" maxlength="30" autocomplete="off" />
+              <span class="muted mono" id="domain-suffix"></span>
+            </div>
+          </label>
+          <label>
+            <span class="muted" id="zap-label">Zap the community (optional, sats)</span>
+            <input id="zap-input" inputmode="numeric" value="0" />
+          </label>
+          <button id="join-button" class="q-btn bg-primary text-white full-width" type="button">Join</button>
+        </div>
+
+        <div id="invoice" class="invoice" hidden>
+          <div id="qrcode" class="qrcode"></div>
+          <p id="invoice-status" class="muted">Waiting for payment…</p>
+          <button id="copy-invoice-button" class="q-btn text-grey-2 full-width" type="button">Copy invoice</button>
+        </div>
+
+        <div id="done" hidden>
+          <p class="text-positive text-weight-bold" id="done-title"></p>
+          <p id="done-text"></p>
+          <ul class="steps">
+            <li>Open a Nostr app (for example Primal or Amethyst) and log in with your secret key.</li>
+            <li>In your profile, set the NIP-05 field to <span class="mono" id="done-nip05"></span>.</li>
+            <li>Add the community relay <span class="mono" id="done-relay"></span> to your relays.</li>
+          </ul>
+          <p class="muted small">Relay access is added automatically within a few minutes.</p>
+        </div>
+      </section>
+    </main>
+    <script src="/ext-assets/nostrjoin/_lnbits/vue.global.prod.js"></script>
+    <script src="/ext-assets/nostrjoin/_lnbits/qrcode.vue.browser.js"></script>
+    <script src="/ext-assets/nostrjoin/lnbits-extension-sdk.js"></script>
+    <script src="/ext-assets/nostrjoin/keys.js"></script>
+    <script src="/ext-assets/nostrjoin/public.js"></script>
+  </body>
+</html>
