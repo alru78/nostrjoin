@@ -174,6 +174,7 @@ export function joinCommunity(requestJson) {
       status: 'pending_payment',
       amount_sat: amountSat,
       payment_hash: '',
+      paid_at: '',
       approved_at: '',
       created_at: existing ? existing.created_at : timestamp,
       updated_at: timestamp

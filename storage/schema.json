@@ -13,7 +13,8 @@
         },
         {
           "name": "wallet_name",
-          "type": "string"
+          "type": "string",
+          "nullable": true
         },
         {
           "name": "name",
@@ -21,15 +22,18 @@
         },
         {
           "name": "description",
-          "type": "string"
+          "type": "string",
+          "nullable": true
         },
         {
           "name": "nip05_domain",
-          "type": "string"
+          "type": "string",
+          "nullable": true
         },
         {
           "name": "relay_url",
-          "type": "string"
+          "type": "string",
+          "nullable": true
         },
         {
           "name": "min_sats",
@@ -41,7 +45,8 @@
         },
         {
           "name": "reserved_names",
-          "type": "string"
+          "type": "string",
+          "nullable": true
         },
         {
           "name": "created_at",
@@ -81,15 +86,18 @@
         },
         {
           "name": "payment_hash",
-          "type": "string"
+          "type": "string",
+          "nullable": true
         },
         {
           "name": "paid_at",
-          "type": "string"
+          "type": "string",
+          "nullable": true
         },
         {
           "name": "approved_at",
-          "type": "string"
+          "type": "string",
+          "nullable": true
         },
         {
           "name": "created_at",

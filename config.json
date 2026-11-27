@@ -2,7 +2,7 @@
   "id": "nostrjoin",
   "name": "Nostr Join",
   "short_description": "A public join page for a Nostr community: key, NIP-05 name and relay access.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "min_lnbits_version": "1.7.1",
   "extension_type": "wasm",
   "contributors": [
