@@ -13,6 +13,20 @@
       "html_url": "https://github.com/alru78/nostrjoin/releases/tag/v0.1.0",
       "extension_type": "wasm",
       "icon": "https://raw.githubusercontent.com/alru78/nostrjoin/main/static/assets/icon.png"
+    },
+    {
+      "id": "nostrjoin",
+      "repo": "https://github.com/alru78/nostrjoin",
+      "version": "0.1.1",
+      "archive": "https://github.com/alru78/nostrjoin/releases/download/v0.1.1/nostrjoin-v0.1.1.zip",
+      "hash": "fc01554f5e5ace62b6239cfcff7fdf3ca129f84a2f562d5dfc99dcaa012f444f",
+      "min_lnbits_version": "1.7.1",
+      "name": "Nostr Join",
+      "short_description": "A public join page for a Nostr community: key, NIP-05 name and relay access.",
+      "details_link": "https://raw.githubusercontent.com/alru78/nostrjoin/v0.1.1/config.json",
+      "html_url": "https://github.com/alru78/nostrjoin/releases/tag/v0.1.1",
+      "extension_type": "wasm",
+      "icon": "https://raw.githubusercontent.com/alru78/nostrjoin/main/static/assets/icon.png"
     }
   ]
 }
