@@ -21,7 +21,9 @@ The bot's secret key lives only in the worker as an encrypted secret.
    With a minimum amount or a zap: a Lightning invoice; the payment event approves the member.
 4. Within a minute the worker invites the member to the relay; `name@domain` resolves right away.
 
-Removing a member in the admin page drops the NIP-05 name. Relay access is removed in the relay's own admin.
+Removing a member takes two steps: **Remove** in the admin page (drops the NIP-05 name and stops the worker from
+inviting them again), then drop them in the relay's own admin (pyramid keeps its invite log). Dropping them only in
+the relay is not enough: while they are still approved here, the worker invites them again within a minute.
 
 ## Permissions
 
@@ -40,6 +42,11 @@ npm run build:keys   # static/keys.js (browser key generation, @noble/curves)
 npm test             # domain tests with an in-memory host
 npm run build:wasm   # wasm/module.wasm
 ```
+
+## Tested
+
+- 7 domain tests (free/paid joins, underpayment, taken and reserved names, manual approval, removal, owner isolation, browser npub ↔ server hex).
+- Live on LNbits 1.7.1 (CLN backend): installed from the release, free join and a paid 21-sat zap join from a fresh browser key, NIP-05 resolved by the worker, member invited by the bot into a pyramid relay.
 
 ## Worker
 
