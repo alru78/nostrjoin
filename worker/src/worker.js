@@ -1,4 +1,4 @@
-// nostr.ruxit.tech: NIP-05 for the community's approved members + relay sync.
+// NIP-05 for a Nostr Join community's approved members + relay sync (deploy on the NIP-05 domain).
 // Members and their status live in the LNbits "Nostr Join" extension; this
 // worker only reads the approved list. Every minute it makes sure each approved
 // member is on the community relay (pyramid): the bot member invites the
@@ -43,7 +43,7 @@ async function nip05(url, env, ctx) {
   const headers = { ...SEC, ...cors(), 'content-type': 'application/json', 'cache-control': 'public, max-age=300' }
   if (!NAME.test(name)) return new Response(JSON.stringify({ names: {} }), { headers })
   const cache = caches.default
-  const key = new Request(`https://nostr.ruxit.tech/.well-known/nostr.json?name=${name}`)
+  const key = new Request(`${url.origin}/.well-known/nostr.json?name=${name}`)
   const hit = await cache.match(key)
   if (hit) return hit
   let body = { names: {} }
@@ -78,7 +78,7 @@ async function members(env, name = '') {
 async function syncRelay(env) {
   if (!env.BOT_NSEC) throw new Error('BOT_NSEC secret missing')
   const secret = decodeNsec(env.BOT_NSEC)
-  const { names } = await members(env)
+  const { names, nip05Domain } = await members(env)
   const wanted = new Map(Object.entries(names).map(([n, pk]) => [pk, n]))
   if (!wanted.size) return
   const allowed = await nip86(env, secret, 'listallowedpubkeys', [])
@@ -88,7 +88,7 @@ async function syncRelay(env) {
     if (onRelay.has(pubkey)) continue
     if (invited >= MAX_INVITES_PER_RUN) break
     try {
-      await nip86(env, secret, 'allowpubkey', [pubkey, `joined as ${name}@nostr.ruxit.tech`])
+      await nip86(env, secret, 'allowpubkey', [pubkey, nip05Domain ? `joined as ${name}@${nip05Domain}` : `joined as ${name}`])
       invited += 1
       console.log(`invited ${name} (${pubkey.slice(0, 12)}…)`)
     } catch (e) {
