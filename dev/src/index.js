@@ -24,6 +24,12 @@ const UNPAID_HOLD_MS = 15 * 60 * 1000
 const MAX_ZAP_SAT = 1_000_000
 const STATUSES = ['pending_payment', 'pending_approval', 'approved', 'removed']
 
+// system.now() is a Unix timestamp in seconds (datetime columns take it as is);
+// paid_at/approved_at are text columns and get an ISO string.
+function isoNow() {
+  return new Date(system.now() * 1000).toISOString()
+}
+
 // ---------------------------------------------------------------------------
 // Authenticated exports: the community owner manages communities and members.
 
@@ -119,7 +125,7 @@ export function setMemberStatus(requestJson) {
       assertNameFree(getCommunity(member.community_id), member.name, member.id)
     }
     const updated = {...member, status, updated_at: system.now()}
-    if (status === 'approved' && !member.approved_at) updated.approved_at = updated.updated_at
+    if (status === 'approved' && !member.approved_at) updated.approved_at = isoNow()
     storage.set(MEMBERS_TABLE, updated)
     return {member: privateMember(updated)}
   })
@@ -197,7 +203,7 @@ export function joinCommunity(requestJson) {
     }
 
     member.status = community.manual_approval === true ? 'pending_approval' : 'approved'
-    if (member.status === 'approved') member.approved_at = timestamp
+    if (member.status === 'approved') member.approved_at = isoNow()
     storage.set(MEMBERS_TABLE, member)
     return {member: publicMember(member, community)}
   })
@@ -280,8 +286,8 @@ export function recordPayment(eventJson) {
     storage.set(MEMBERS_TABLE, {
       ...member,
       status,
-      paid_at: timestamp,
-      approved_at: status === 'approved' ? timestamp : '',
+      paid_at: isoNow(),
+      approved_at: status === 'approved' ? isoNow() : '',
       updated_at: timestamp
     })
     system.log(`${EXTENSION_ID}: join ${member.id} paid, ${status}`)
@@ -335,8 +341,8 @@ function findMemberByPubkey(communityId, pubkey) {
 
 function isStaleUnpaid(member) {
   if (member.status !== 'pending_payment') return false
-  const updated = Date.parse(member.updated_at || member.created_at || '')
-  return Number.isFinite(updated) && Date.now() - updated > UNPAID_HOLD_MS
+  const updated = Number(member.updated_at || member.created_at || 0)
+  return Number.isFinite(updated) && updated > 0 && system.now() - updated > UNPAID_HOLD_MS / 1000
 }
 
 function assertNameAllowed(community, name) {

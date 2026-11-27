@@ -23,7 +23,7 @@ globalThis.__host = {
   storage: {
     get: (t, id) => { const r = rows.get(key(t, id)); return r && r.owner === owner ? structuredClone(r.data) : null },
     getPublic: (t, id) => { const r = rows.get(key(t, id)); return r && t === 'communities' ? Object.fromEntries(PUBLIC_FIELDS.map(f => [f, r.data[f]])) : null },
-    set: (t, d) => { const e = rows.get(key(t, d.id)); if (e && e.owner !== owner) return; rows.set(key(t, d.id), {owner, data: structuredClone(d)}); return d },
+    set: (t, d) => { for (const f of ['paid_at', 'approved_at', 'payment_hash']) if (f in d && typeof d[f] !== 'string') throw new Error(`WASM storage field '${f}' must be a string.`); const e = rows.get(key(t, d.id)); if (e && e.owner !== owner) return; rows.set(key(t, d.id), {owner, data: structuredClone(d)}); return d },
     delete: (t, id) => { const r = rows.get(key(t, id)); if (r && r.owner === owner) rows.delete(key(t, id)) },
     getPaginated: (t, o = {}) => {
       const data = [...rows.entries()].filter(([k, r]) => k.startsWith(`${t}/`) && r.owner === owner).map(([, r]) => r.data)
@@ -35,7 +35,7 @@ globalThis.__host = {
     listUserWallets: () => (owner === 'alice' ? [{id: 'w1', name: 'Community'}] : []),
     createInvoicePublic: r => { invoices.push(r); const h = String(++hashN).padStart(64, '0'); return {paymentHash: h, paymentRequest: 'lnbc1fake'} }
   },
-  system: {now: () => new Date().toISOString(), id: p => `${p}_${++counter}`, log: () => {}}
+  system: {now: () => Math.floor(Date.now() / 1000), id: p => `${p}_${++counter}`, log: () => {}}
 }
 const ext = await import(pathToFileURL(modulePath).href)
 const call = (fn, req) => JSON.parse(ext[fn](JSON.stringify(req)))

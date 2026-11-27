@@ -150,7 +150,7 @@ async function showMembers(communityId) {
     name.appendChild(status)
     const meta = document.createElement('div')
     meta.className = 'muted small mono'
-    meta.textContent = `${m.pubkey.slice(0, 16)}… · ${m.amountSat} sats · ${new Date(m.createdAt).toLocaleString()}`
+    meta.textContent = `${m.pubkey.slice(0, 16)}… · ${m.amountSat} sats · ${new Date(Number(m.createdAt) * 1000).toLocaleString()}`
     info.append(name, meta)
     const actions = document.createElement('div')
     actions.className = 'choice'
