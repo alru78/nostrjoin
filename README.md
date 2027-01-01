@@ -20,6 +20,9 @@ The bot's secret key lives only in the worker as an encrypted secret.
 3. Free join: approved immediately, or "pending approval" when manual approval is on.
    With a minimum amount or a zap: a Lightning invoice; the payment event approves the member.
 4. Within a minute the worker invites the member to the relay; `name@domain` resolves right away.
+5. Optional chat room: if the admin set a **chat room link** (a Cordn share link from Staircase or cordn.net), approved
+   members see it with app steps per device. It is never part of the public community view and is not shown while
+   a payment or an approval is pending; a pending member comes back with the same npub to pick it up.
 
 Removing a member takes two steps: **Remove** in the admin page (drops the NIP-05 name and stops the worker from
 inviting them again), then drop them in the relay's own admin (pyramid keeps its invite log). Dropping them only in

@@ -49,6 +49,11 @@
           "nullable": true
         },
         {
+          "name": "room_link",
+          "type": "string",
+          "nullable": true
+        },
+        {
           "name": "created_at",
           "type": "datetime"
         },

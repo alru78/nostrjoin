@@ -138,6 +138,20 @@ function showDone(alreadyJoined) {
   $('#done-text').textContent = m.nip05 ? `Your name: ${m.nip05}` : ''
   $('#done-nip05').textContent = m.nip05 || '—'
   $('#done-relay').textContent = m.relayUrl || '—'
+  const roomLink = safeRoomLink(m.roomLink)
+  $('#done-chat').hidden = !roomLink
+  $('#done-chat-later').hidden = Boolean(roomLink) || m.status !== 'pending_approval'
+  if (roomLink) $('#done-room-link').href = roomLink
+}
+
+// Only https links reach the page; the server checks the same when the admin saves.
+function safeRoomLink(value) {
+  try {
+    const url = new URL(String(value || ''))
+    return url.protocol === 'https:' && /cordn1/i.test(url.href) ? url.href : ''
+  } catch {
+    return ''
+  }
 }
 
 function renderQr(containerId, value) {

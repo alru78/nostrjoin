@@ -315,7 +315,8 @@ function communityFields(request) {
     relay_url: normalizeRelayUrl(request.relayUrl),
     min_sats: minSats,
     manual_approval: request.manualApproval === true,
-    reserved_names: normalizeReservedList(request.reservedNames)
+    reserved_names: normalizeReservedList(request.reservedNames),
+    room_link: normalizeRoomLink(request.roomLink)
   }
 }
 
@@ -367,6 +368,7 @@ function privateCommunity(community) {
     walletId: community.wallet_id,
     walletName: community.wallet_name,
     reservedNames: community.reserved_names || '',
+    roomLink: community.room_link || '',
     createdAt: community.created_at,
     updatedAt: community.updated_at
   }
@@ -407,7 +409,10 @@ function publicMember(member, community) {
     amountSat: Number(member.amount_sat || 0),
     paymentHash: member.status === 'pending_payment' ? member.payment_hash || '' : '',
     nip05: community.nip05_domain ? `${member.name}@${community.nip05_domain}` : '',
-    relayUrl: community.relay_url || ''
+    relayUrl: community.relay_url || '',
+    // The chat room link is for approved members only: never in the public
+    // community view, never before approval.
+    roomLink: member.status === 'approved' ? community.room_link || '' : ''
   }
 }
 
@@ -447,6 +452,17 @@ function normalizeRelayUrl(value) {
   const url = cleanText(value, 2048)
   if (!url) return ''
   if (!/^wss:\/\/[^\s/?#]+[^\s]*$/i.test(url)) throw new Error('Relay URL must start with wss://.')
+  return url
+}
+
+// A Cordn room link as Staircase or cordn.net share it, e.g.
+// https://staircase.chat/app/#cordn1…?m=… or https://cordn.net/chat/cordn1…
+function normalizeRoomLink(value) {
+  const url = cleanText(value, 2048)
+  if (!url) return ''
+  if (!/^https:\/\/[a-z0-9.-]+\/[^\s<>"']*cordn1[02-9ac-hj-np-z]{20,}[^\s<>"']*$/i.test(url)) {
+    throw new Error('Room link must be an https:// link that contains a cordn1… room address.')
+  }
   return url
 }
 

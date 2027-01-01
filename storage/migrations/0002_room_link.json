@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "description": "Add the optional chat room link, shown to approved members only.",
+  "operations": [
+    {
+      "op": "add_field",
+      "table": "communities",
+      "field": "room_link",
+      "type": "string",
+      "nullable": true
+    }
+  ]
+}

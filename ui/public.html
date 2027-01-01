@@ -79,8 +79,20 @@
         <div id="done" hidden>
           <p class="text-positive text-weight-bold" id="done-title"></p>
           <p id="done-text"></p>
+          <div id="done-chat" hidden>
+            <p class="text-weight-bold q-mb-xs">Next: the community chat</p>
+            <p class="q-my-xs"><a id="done-room-link" class="room-link" href="#" rel="noopener noreferrer">Open the chat room</a></p>
+            <ul class="steps">
+              <li><b>Android:</b> install Staircase (Zapstore or Obtainium), sign in with Amber or with the secret key from this page, then open the link above.</li>
+              <li><b>iPhone:</b> open the link in Safari (cordn.net) and sign in with the secret key from this page. The key is then kept in the browser on this phone.</li>
+              <li><b>Computer:</b> open the link in the browser (cordn.net), or in Staircase on Linux.</li>
+              <li>Opening the link asks to join. An admin lets you in; you see the messages from then on.</li>
+            </ul>
+          </div>
+          <p id="done-chat-later" class="muted small" hidden>After your membership is approved, come back to this page, choose "I already use Nostr", enter the same npub and your name again: the page then shows the link to the community chat.</p>
+          <p class="text-weight-bold q-mb-xs q-mt-md">Your Nostr profile</p>
           <ul class="steps">
-            <li>Open a Nostr app (for example Primal or Amethyst) and log in with your secret key.</li>
+            <li>In a Nostr app (for example Primal or Amethyst), log in with your secret key.</li>
             <li>In your profile, set the NIP-05 field to <span class="mono" id="done-nip05"></span>.</li>
             <li>Add the community relay <span class="mono" id="done-relay"></span> to your relays.</li>
           </ul>

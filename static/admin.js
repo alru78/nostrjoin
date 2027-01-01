@@ -40,6 +40,7 @@ function payload() {
     minSats: Math.trunc(Number(field('minSats').value || 0)),
     walletId: field('walletId').value,
     reservedNames: field('reservedNames').value,
+    roomLink: field('roomLink').value,
     manualApproval: field('manualApproval').checked
   }
 }
@@ -66,6 +67,7 @@ function edit(community) {
   field('minSats').value = String(community.minSats)
   field('walletId').value = community.walletId
   field('reservedNames').value = community.reservedNames
+  field('roomLink').value = community.roomLink || ''
   field('manualApproval').checked = community.manualApproval
   $('#form-title').textContent = `Edit ${community.name}`
   $('#cancel-button').hidden = false

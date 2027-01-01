@@ -112,3 +112,51 @@ test('public projection hides wallet; other owners cannot manage', () => {
   owner = 'mallory'
   assert.match(err('listMembers', {communityId: community.id}), /not found/)
 })
+
+const ROOM = 'https://staircase.chat/app/#cordn1qgwhwumn8ghj7cm0wfjxutnxv4jkguewwfjkccte9e6x7mmvwvqjqs8q8exe2f7vx7yu36czgajdktxveysseldw3xqhx4tp7y7wk9hpqqjxxwp3xejxxep394jnydnp956x2wfc94snsdnp94jk2dn9v3jnqcfkv5ukxfk37kj?m=eyJuYW1lIjoiTGlnaHRuaW5nIn0'
+
+function withRoom(extra = {}) {
+  return ok('updateCommunity', {communityId: community.id, walletId: 'w1', name: 'Rostock', nip05Domain: 'nostr.ruxit.tech', relayUrl: 'wss://community.ruxit.tech', minSats: 0, roomLink: ROOM, ...extra}).community
+}
+
+test('room link: admin sees it, public community view never does', () => {
+  const c = withRoom()
+  assert.equal(c.roomLink, ROOM)
+  const pub = ok('getPublicCommunity', {communityId: community.id}).community
+  assert.equal('roomLink' in pub, false)
+})
+
+test('room link: approved member gets it on join and on check', () => {
+  withRoom()
+  const m = ok('joinCommunity', {communityId: community.id, pubkey: pk(), name: 'anna'}).member
+  assert.equal(m.status, 'approved')
+  assert.equal(m.roomLink, ROOM)
+  assert.equal(ok('checkJoin', {communityId: community.id, memberId: m.id}).member.roomLink, ROOM)
+})
+
+test('room link: hidden while approval is pending, shown after approval', () => {
+  withRoom({manualApproval: true})
+  const p = pk()
+  const m = ok('joinCommunity', {communityId: community.id, pubkey: p, name: 'bert'}).member
+  assert.equal(m.status, 'pending_approval')
+  assert.equal(m.roomLink, '')
+  ok('setMemberStatus', {memberId: m.id, status: 'approved'})
+  const again = ok('joinCommunity', {communityId: community.id, pubkey: p, name: 'bert'})
+  assert.equal(again.alreadyJoined, true)
+  assert.equal(again.member.roomLink, ROOM)
+})
+
+test('room link: hidden while a zap is unpaid', () => {
+  withRoom({minSats: 21})
+  const r = ok('joinCommunity', {communityId: community.id, pubkey: pk(), name: 'carl', amountSat: 21})
+  assert.equal(r.member.status, 'pending_payment')
+  assert.equal(r.member.roomLink, '')
+})
+
+test('room link: only https links with a cordn1 address are accepted', () => {
+  for (const bad of ['http://staircase.chat/app/#cordn1qgwhwumn8ghj7cm0wfjxutnxv4jkguewwf', 'javascript:alert(1)//cordn1qgwhwumn8ghj7cm0wfjxutnxv4jkguewwf', 'https://example.com/no-room', 'https://x.y/#cordn1"><script>qgwhwumn8ghj7cm0wfjxutnxv4jkgue']) {
+    const e = err('updateCommunity', {communityId: community.id, walletId: 'w1', name: 'Rostock', minSats: 0, roomLink: bad})
+    assert.match(e, /Room link/)
+  }
+  assert.equal(withRoom({roomLink: ''}).roomLink, '')
+})
